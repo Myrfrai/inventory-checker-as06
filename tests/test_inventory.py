@@ -54,3 +54,15 @@ def test_t8_catalog_immutability_across_repeated_checks():
     check_loan_eligibility("LAPTOP-01", 4, is_maintenance=False)
     check_loan_eligibility("ARDUINO-02", 1, is_maintenance=True)
     assert SAMPLE_CATALOG == before
+
+def test_fix1_boolean_quantity_rejected():
+    res = check_loan_eligibility("LAPTOP-01", True, is_maintenance=False)
+    assert res["approved"] is False
+    assert res["reason_code"] == "INVALID_QUANTITY"
+
+
+def test_fix2_whitespace_item_id_normalized():
+    res = check_loan_eligibility("  LAPTOP-01  ", 1, is_maintenance=False)
+    assert res["approved"] is True
+    assert res["reason_code"] == "APPROVED"
+    assert res["remaining_stock"] == 2

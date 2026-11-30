@@ -23,14 +23,15 @@ def check_loan_eligibility(
             "remaining_stock": 0,
         }
 
-    item = active_catalog[item_id]
+    normalized_id = item_id.strip()
+    item = active_catalog[normalized_id]
     maintenance_flag = item["maintenance"] if is_maintenance is None else bool(is_maintenance)
 
     if maintenance_flag:
         return {
             "approved": False,
             "reason_code": "ITEM_IN_MAINTENANCE",
-            "message": f"{item['name']} ({item_id}) is currently under maintenance.",
+            "message": f"{item['name']} ({normalized_id}) is currently under maintenance.",
             "remaining_stock": item["stock"],
         }
 
