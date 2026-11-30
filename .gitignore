@@ -11,7 +11,7 @@ htmlcov/
 .tox/
 .nox/
 
-# Virtual environments (Conda / venv)
+# Virtual environments (Conda or venv)
 venv/
 .venv/
 env/
